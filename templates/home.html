@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flask Middleware Demo</title>
+</head>
+<body>
+    <h1>Welcome to the Flask Middleware Demo</h1>
+    {% if logged_in %}
+        <p>Logged in as: <strong>{{ username }}</strong></p>
+    {% endif %}
+    <p>This is a public route accessible to everyone.</p>
+    <h2>Available Pages:</h2>
+    <ul>
+        <li><a href="{{ url_for('public_route') }}">Public Page</a> - No authentication required</li>
+        <li><a href="{{ url_for('protected_route') }}">Protected Page</a> - Requires login</li>
+        <li><a href="{{ url_for('profile') }}">Profile Page</a> - Requires login</li>
+        {% if not logged_in %}
+            <li><a href="{{ url_for('login_page') }}">Login</a></li>
+        {% else %}
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        {% endif %}
+    </ul>
+</body>
+</html>

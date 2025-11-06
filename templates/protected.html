@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Protected Page</title>
+</head>
+<body>
+    <h1>Protected Area</h1>
+    <h2>Welcome to the protected area</h2>
+    <p>You can only see this page because you are logged in.</p>
+    <p>This route is protected by the @login_required middleware.</p>
+    <p>Current User: <strong>{{ current_user }}</strong></p>
+    <h3>How the Middleware Works:</h3>
+    <ol>
+        <li>You request this page</li>
+        <li>The @login_required middleware intercepts the request</li>
+        <li>It checks if you have a valid session</li>
+        <li>If yes - You see this page</li>
+        <li>If no - You get redirected to the login page</li>
+    </ol>
+    <p>
+        <a href="{{ url_for('home') }}">Back to Home</a> |
+        <a href="{{ url_for('profile') }}">View Profile</a> |
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </p>
+</body>
+</html>
